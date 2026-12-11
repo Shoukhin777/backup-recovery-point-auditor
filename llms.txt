@@ -1,0 +1,21 @@
+# Backup Recovery Point Auditor
+
+> Check per-dataset recovery-point age against declared objectives using verified backup observations.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: As-of epoch seconds, dataset IDs and maximum recovery-point age, backup observations with capture time, completion time and verification flag.
+- Output: Newest verified completed recovery point per dataset, age, objective status, ignored unverified count and aggregate pass.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Requires trustworthy supplied verification flags and comparable UTC time. Reports observed recovery-point freshness, not actual recoverability, application consistency, recovery time or proof of a successful restore.
